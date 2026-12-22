@@ -99,11 +99,11 @@ dependencies = [
 
 [[package]]
 name = "rackforge-plugin-sdk"
-version = "0.1.20"
+version = "0.1.44"
 
 [[package]]
 name = "rackforge-program-api"
-version = "0.1.20"
+version = "0.1.44"
 dependencies = [
  "semver",
  "serde",

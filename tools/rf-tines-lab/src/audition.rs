@@ -1,6 +1,6 @@
 //! Build, validate, install and launch the Windows test instrument.
 //! All mutable host data is confined to the project's owned audition library.
-use super::package::{build_to, run as checked, workspace_root};
+use super::package::{PackagePurpose, build_to, run as checked, workspace_root};
 use serde_json::{Value, json};
 use std::{
     error::Error,
@@ -94,20 +94,18 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
         "rackforge-core",
     ]))?;
     let archive = run_dir.join(format!("RF-Tines-{}.rfplugin", env!("CARGO_PKG_VERSION")));
-    build_to(&archive)?;
+    build_to(&archive, PackagePurpose::Audition)?;
     // Recheck after builds: another launch may have happened while compiling.
     ensure_desktop_closed()?;
     let store = host
         .join("target/release")
         .join(format!("rackforge-store{}", std::env::consts::EXE_SUFFIX));
     let store_root = library.join("plugin-store");
-    // Same-version replacement is restricted to our marked development library.
     checked(
         Command::new(&store)
             .arg("install-local")
             .arg(&archive)
-            .arg(&store_root)
-            .arg("--replace"),
+            .arg(&store_root),
     )?;
     checked(Command::new(&store).arg("enable").arg(ID).arg(&store_root))?;
     let installed = store_root
@@ -321,7 +319,9 @@ fn checkpoint(previous: Option<Value>) -> Result<Value, Box<dyn Error>> {
     let sounds = value["selected_sounds"]
         .as_object_mut()
         .ok_or("invalid selected_sounds checkpoint")?;
-    sounds.entry(INSTANCE).or_insert(json!("stage-early-70s"));
+    sounds
+        .entry(INSTANCE)
+        .or_insert(json!("portable-bark-1972"));
     Ok(value)
 }
 
@@ -384,7 +384,7 @@ mod tests {
     fn checkpoint_selects_rftines_and_preserves_user_controls() {
         let first = checkpoint(None).unwrap();
         assert_eq!(first["active_instance_id"], INSTANCE);
-        assert_eq!(first["selected_sounds"][INSTANCE], "stage-early-70s");
+        assert_eq!(first["selected_sounds"][INSTANCE], "portable-bark-1972");
         let next = checkpoint(Some(json!({"schema_version":4,"session_id":"live.main",
             "master_level":450,"master_pan":-50,"active_mode":"live", "selected_sounds":{INSTANCE:"saved-tone"},
             "parameter_links":[],"live":{"custom":"preserve"}}))).unwrap();

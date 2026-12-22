@@ -20,6 +20,18 @@ Open **RF-Tines** in PLAY and use the program selector to move between the eight
 | **Portable Chime 1980** | Try upper-register lines for a brighter, more bell-like sound. |
 | **Tine Bass 1960** | Play bass lines in its E1–B3 range. |
 
+## Play from a SMALL controller
+
+Turn the encoder on the Home screen to focus a control, then press it to
+open the editor. Passive shows Volume and Bass Boost. Console shows Volume,
+Bass and Treble, with extra shortcuts for Vibrato, Speed and Intensity.
+Use MENU → Panel to change the preamp. The Controls entry keeps all five
+parameter pages available.
+
+Press the encoder on the program name to browse the eight illustrated
+voices. Confirm to load a voice. The status strip shows what you can play
+while you browse.
+
 ## Shape and save a voice
 
 Use the panel's tone controls to fit the piano around other instruments. On programs with stereo tremolo, **Speed** sets how quickly it moves and **Intensity** sets how pronounced the movement is. **Volume** sets the output from the instrument.

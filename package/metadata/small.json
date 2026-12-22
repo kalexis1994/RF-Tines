@@ -1,0 +1,427 @@
+{
+  "schema_version": 2,
+  "plugin_id": "org.rackforge.rftines",
+  "home": {
+    "layout": "dashboard",
+    "components": [
+      {
+        "type": "program"
+      },
+      {
+        "type": "knob",
+        "parameter": "gain",
+        "label": "Volume"
+      },
+      {
+        "type": "knob",
+        "parameter": "bass-boost",
+        "label": "Bass Boost",
+        "when": {
+          "parameter": "preamp",
+          "value": 0
+        }
+      },
+      {
+        "type": "knob",
+        "parameter": "bass",
+        "label": "Bass",
+        "when": {
+          "parameter": "preamp",
+          "value": 1
+        }
+      },
+      {
+        "type": "knob",
+        "parameter": "treble",
+        "label": "Treble",
+        "when": {
+          "parameter": "preamp",
+          "value": 1
+        }
+      }
+    ]
+  },
+  "menu": {
+    "layout": "carousel",
+    "items": [
+      {
+        "target": "programs",
+        "illustration": "@stage"
+      },
+      {
+        "target": "presets"
+      },
+      {
+        "target": "page:instrument",
+        "parameter": "preamp",
+        "label": "Panel",
+        "illustration": "@console"
+      },
+      {
+        "target": "page:instrument",
+        "parameter": "vibrato",
+        "label": "Vibrato",
+        "illustration": "@vibrato",
+        "when": {
+          "parameter": "preamp",
+          "value": 1
+        }
+      },
+      {
+        "target": "page:instrument",
+        "parameter": "speed",
+        "label": "Speed",
+        "illustration": "@speed",
+        "when": {
+          "parameter": "preamp",
+          "value": 1
+        }
+      },
+      {
+        "target": "page:instrument",
+        "parameter": "intensity",
+        "label": "Intensity",
+        "illustration": "@depth",
+        "when": {
+          "parameter": "preamp",
+          "value": 1
+        }
+      },
+      {
+        "target": "page:hammer",
+        "parameter": "hardness",
+        "label": "Hammer",
+        "illustration": "@hammer"
+      },
+      {
+        "target": "page:resonator",
+        "parameter": "sustain",
+        "label": "Resonator",
+        "illustration": "@fork"
+      },
+      {
+        "target": "page:pickup",
+        "parameter": "distance",
+        "label": "Pickup",
+        "illustration": "@pickup"
+      },
+      {
+        "target": "page:setup",
+        "parameter": "dynamics",
+        "label": "Dynamics",
+        "illustration": "@touch"
+      },
+      {
+        "target": "controls"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "instrument",
+      "title": "Instrument",
+      "layout": "portrait",
+      "accent": "gold",
+      "illustration": "@stage",
+      "controls": [
+        {
+          "parameter": "gain",
+          "label": "Volume",
+          "format": "gain_db",
+          "frames": [
+            "@volume"
+          ]
+        },
+        {
+          "parameter": "bass",
+          "label": "Bass",
+          "decimals": 1,
+          "frames": [
+            "@bass"
+          ]
+        },
+        {
+          "parameter": "treble",
+          "label": "Treble",
+          "decimals": 1,
+          "frames": [
+            "@chime"
+          ]
+        },
+        {
+          "parameter": "vibrato",
+          "label": "Vibrato",
+          "frames": [
+            "@vibrato"
+          ]
+        },
+        {
+          "parameter": "speed",
+          "label": "Speed",
+          "decimals": 2,
+          "frames": [
+            "@speed"
+          ]
+        },
+        {
+          "parameter": "intensity",
+          "label": "Intensity",
+          "format": "percent",
+          "frames": [
+            "@depth"
+          ]
+        },
+        {
+          "parameter": "preamp",
+          "label": "Panel",
+          "frames": [
+            "@stage",
+            "@console"
+          ]
+        },
+        {
+          "parameter": "bass-boost",
+          "label": "Bass Boost",
+          "format": "percent",
+          "frames": [
+            "@bass"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "hammer",
+      "title": "Hammer",
+      "layout": "portrait",
+      "accent": "gold",
+      "illustration": "@hammer",
+      "controls": [
+        {
+          "parameter": "hardness",
+          "label": "Hardness",
+          "format": "percent"
+        },
+        {
+          "parameter": "hammer",
+          "label": "Mass",
+          "format": "percent"
+        }
+      ]
+    },
+    {
+      "page": "resonator",
+      "title": "Resonator",
+      "layout": "portrait",
+      "accent": "cyan",
+      "illustration": "@fork",
+      "controls": [
+        {
+          "parameter": "sustain",
+          "label": "Sustain",
+          "format": "percent"
+        },
+        {
+          "parameter": "bell",
+          "label": "Bell",
+          "format": "percent",
+          "frames": [
+            "@stage_bell"
+          ]
+        },
+        {
+          "parameter": "tine",
+          "label": "Tine Mass",
+          "format": "percent"
+        },
+        {
+          "parameter": "twist",
+          "label": "Axis Twist",
+          "format": "percent"
+        }
+      ]
+    },
+    {
+      "page": "pickup",
+      "title": "Pickup",
+      "layout": "portrait",
+      "accent": "red",
+      "illustration": "@pickup",
+      "controls": [
+        {
+          "parameter": "distance",
+          "label": "Distance",
+          "decimals": 2
+        },
+        {
+          "parameter": "alignment",
+          "label": "Alignment",
+          "decimals": 2
+        },
+        {
+          "parameter": "law",
+          "label": "Model"
+        },
+        {
+          "parameter": "pole",
+          "label": "Pole Radius",
+          "format": "percent"
+        }
+      ]
+    },
+    {
+      "page": "setup",
+      "title": "Setup",
+      "layout": "portrait",
+      "accent": "green",
+      "illustration": "@touch",
+      "controls": [
+        {
+          "parameter": "dynamics",
+          "label": "Dynamics",
+          "format": "percent"
+        }
+      ]
+    }
+  ],
+  "programs": {
+    "layout": "vertical",
+    "items": [
+      {
+        "program": "portable-bark-1972",
+        "illustration": "@stage_bark"
+      },
+      {
+        "program": "tine-bass-1960",
+        "illustration": "@bass"
+      },
+      {
+        "program": "felt-1966",
+        "illustration": "@felt"
+      },
+      {
+        "program": "console-bark-1973",
+        "illustration": "@console_bark"
+      },
+      {
+        "program": "portable-bell-1977",
+        "illustration": "@stage_bell"
+      },
+      {
+        "program": "console-bell-1978",
+        "illustration": "@console_bell"
+      },
+      {
+        "program": "portable-chime-1980",
+        "illustration": "@chime"
+      },
+      {
+        "program": "wide-dynamics-1984",
+        "illustration": "@wide"
+      }
+    ]
+  },
+  "symbols": [
+    {
+      "id": "stage_bark",
+      "small": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M23 1H34L25 10H35L15 24L21 14H12Z'/><path fill-rule='evenodd' d='M3 33V31Q3 26 10 26H38Q45 26 45 31V33ZM7 29h11v2h-11Z'/><path fill-rule='evenodd' d='M2 35h44v11h-44ZM9.8 35h2v9h-2ZM8.8 35h1v6h-1ZM11.8 35h1v6h-1ZM18.6 35h2v9h-2ZM17.6 35h1v6h-1ZM20.6 35h1v6h-1ZM27.4 35h2v9h-2ZM36.2 35h2v9h-2ZM35.2 35h1v6h-1ZM38.2 35h1v6h-1Z'/></svg>",
+      "medium": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M23 1H34L25 10H35L15 24L21 14H12ZM12 2L17 6L15 9L9 5ZM38 14L45 12L46 15L39 17Z'/><path fill-rule='evenodd' d='M3 33V31Q3 26 10 26H38Q45 26 45 31V33ZM7 29h11v2h-11ZM31.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM37.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z'/><path fill-rule='evenodd' d='M2 35h44v11h-44ZM7.3 35h2v9h-2ZM6.3 35h1v6h-1ZM9.3 35h1v6h-1ZM13.6 35h2v9h-2ZM12.6 35h1v6h-1ZM15.6 35h1v6h-1ZM19.9 35h2v9h-2ZM26.1 35h2v9h-2ZM25.1 35h1v6h-1ZM28.1 35h1v6h-1ZM32.4 35h2v9h-2ZM31.4 35h1v6h-1ZM34.4 35h1v6h-1ZM38.7 35h2v9h-2ZM37.7 35h1v6h-1ZM40.7 35h1v6h-1Z'/></svg>",
+      "large": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M23 1H34L25 10H35L15 24L21 14H12ZM12 2L17 6L15 9L9 5ZM38 14L45 12L46 15L39 17Z'/><path fill-rule='evenodd' d='M3 33V31Q3 26 10 26H38Q45 26 45 31V33ZM7 29h11v2h-11ZM31.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM37.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z'/><path fill-rule='evenodd' d='M2 35h44v11h-44ZM6.4 35h1v9h-1ZM5.4 35h1v6h-1ZM7.4 35h1v6h-1ZM11.3 35h1v9h-1ZM10.3 35h1v6h-1ZM12.3 35h1v6h-1ZM16.2 35h1v9h-1ZM21.1 35h1v9h-1ZM20.1 35h1v6h-1ZM22.1 35h1v6h-1ZM25.9 35h1v9h-1ZM24.9 35h1v6h-1ZM26.9 35h1v6h-1ZM30.8 35h1v9h-1ZM29.8 35h1v6h-1ZM31.8 35h1v6h-1ZM35.7 35h1v9h-1ZM40.6 35h1v9h-1ZM39.6 35h1v6h-1ZM41.6 35h1v6h-1Z'/></svg>"
+    },
+    {
+      "id": "stage_bell",
+      "small": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M9 21Q13 17 13 13Q13 4 22 3V1H26V3Q35 4 35 13Q35 17 39 21Z'/><path fill-rule='evenodd' d='M20 22h8v2h-8Z'/><path fill-rule='evenodd' d='M3 33V31Q3 26 10 26H38Q45 26 45 31V33ZM7 29h11v2h-11Z'/><path fill-rule='evenodd' d='M2 35h44v11h-44ZM9.8 35h2v9h-2ZM8.8 35h1v6h-1ZM11.8 35h1v6h-1ZM18.6 35h2v9h-2ZM17.6 35h1v6h-1ZM20.6 35h1v6h-1ZM27.4 35h2v9h-2ZM36.2 35h2v9h-2ZM35.2 35h1v6h-1ZM38.2 35h1v6h-1Z'/></svg>",
+      "medium": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M9 21Q13 17 13 13Q13 4 22 3V1H26V3Q35 4 35 13Q35 17 39 21ZM17 16Q17 7 23 7V9Q20 10 20 16Z'/><path fill-rule='evenodd' d='M20 22h8v2h-8Z'/><path fill-rule='evenodd' d='M3 33V31Q3 26 10 26H38Q45 26 45 31V33ZM7 29h11v2h-11ZM31.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM37.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z'/><path fill-rule='evenodd' d='M2 35h44v11h-44ZM7.3 35h2v9h-2ZM6.3 35h1v6h-1ZM9.3 35h1v6h-1ZM13.6 35h2v9h-2ZM12.6 35h1v6h-1ZM15.6 35h1v6h-1ZM19.9 35h2v9h-2ZM26.1 35h2v9h-2ZM25.1 35h1v6h-1ZM28.1 35h1v6h-1ZM32.4 35h2v9h-2ZM31.4 35h1v6h-1ZM34.4 35h1v6h-1ZM38.7 35h2v9h-2ZM37.7 35h1v6h-1ZM40.7 35h1v6h-1Z'/></svg>",
+      "large": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M9 21Q13 17 13 13Q13 4 22 3V1H26V3Q35 4 35 13Q35 17 39 21ZM17 16Q17 7 23 7V9Q20 10 20 16Z'/><path fill-rule='evenodd' d='M20 22h8v2h-8Z'/><path fill-rule='evenodd' d='M2 9L11 13L10 16L1 12ZM46 9L37 13L38 16L47 12ZM9 1L16 8L14 10L6 3ZM39 1L32 8L34 10L42 3Z'/><path fill-rule='evenodd' d='M3 33V31Q3 26 10 26H38Q45 26 45 31V33ZM7 29h11v2h-11ZM31.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM37.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z'/><path fill-rule='evenodd' d='M2 35h44v11h-44ZM6.4 35h1v9h-1ZM5.4 35h1v6h-1ZM7.4 35h1v6h-1ZM11.3 35h1v9h-1ZM10.3 35h1v6h-1ZM12.3 35h1v6h-1ZM16.2 35h1v9h-1ZM21.1 35h1v9h-1ZM20.1 35h1v6h-1ZM22.1 35h1v6h-1ZM25.9 35h1v9h-1ZM24.9 35h1v6h-1ZM26.9 35h1v6h-1ZM30.8 35h1v9h-1ZM29.8 35h1v6h-1ZM31.8 35h1v6h-1ZM35.7 35h1v9h-1ZM40.6 35h1v9h-1ZM39.6 35h1v6h-1ZM41.6 35h1v6h-1Z'/></svg>"
+    },
+    {
+      "id": "console_bark",
+      "small": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M23 1H34L25 10H35L15 24L21 14H12Z'/><path fill-rule='evenodd' d='M3 30Q3 26 7 26H41Q45 26 45 30V44H3ZM10 37a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM28 37a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM13 37a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM31 37a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z'/><path fill-rule='evenodd' d='M6 44h6v3h-6ZM36 44h6v3h-6Z'/></svg>",
+      "medium": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M23 1H34L25 10H35L15 24L21 14H12ZM12 2L17 6L15 9L9 5ZM38 14L45 12L46 15L39 17Z'/><path fill-rule='evenodd' d='M3 30Q3 26 7 26H41Q45 26 45 30V44H3ZM7 29h34v2h-34ZM10 37a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM28 37a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM13 37a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM31 37a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z'/><path fill-rule='evenodd' d='M6 44h6v3h-6ZM36 44h6v3h-6Z'/></svg>",
+      "large": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M23 1H34L25 10H35L15 24L21 14H12ZM12 2L17 6L15 9L9 5ZM38 14L45 12L46 15L39 17Z'/><path fill-rule='evenodd' d='M3 30Q3 26 7 26H41Q45 26 45 30V44H3ZM7 29h34v2h-34ZM10 37a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM28 37a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM13 37a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM31 37a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM22 33h4v1h-4ZM22 35h4v1h-4ZM22 37h4v1h-4ZM22 39h4v1h-4Z'/><path fill-rule='evenodd' d='M6 44h6v3h-6ZM36 44h6v3h-6Z'/></svg>"
+    },
+    {
+      "id": "console_bell",
+      "small": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M9 21Q13 17 13 13Q13 4 22 3V1H26V3Q35 4 35 13Q35 17 39 21Z'/><path fill-rule='evenodd' d='M20 22h8v2h-8Z'/><path fill-rule='evenodd' d='M3 30Q3 26 7 26H41Q45 26 45 30V44H3ZM10 37a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM28 37a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM13 37a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM31 37a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z'/><path fill-rule='evenodd' d='M6 44h6v3h-6ZM36 44h6v3h-6Z'/></svg>",
+      "medium": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M9 21Q13 17 13 13Q13 4 22 3V1H26V3Q35 4 35 13Q35 17 39 21ZM17 16Q17 7 23 7V9Q20 10 20 16Z'/><path fill-rule='evenodd' d='M20 22h8v2h-8Z'/><path fill-rule='evenodd' d='M3 30Q3 26 7 26H41Q45 26 45 30V44H3ZM7 29h34v2h-34ZM10 37a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM28 37a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM13 37a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM31 37a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z'/><path fill-rule='evenodd' d='M6 44h6v3h-6ZM36 44h6v3h-6Z'/></svg>",
+      "large": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M9 21Q13 17 13 13Q13 4 22 3V1H26V3Q35 4 35 13Q35 17 39 21ZM17 16Q17 7 23 7V9Q20 10 20 16Z'/><path fill-rule='evenodd' d='M20 22h8v2h-8Z'/><path fill-rule='evenodd' d='M2 9L11 13L10 16L1 12ZM46 9L37 13L38 16L47 12ZM9 1L16 8L14 10L6 3ZM39 1L32 8L34 10L42 3Z'/><path fill-rule='evenodd' d='M3 30Q3 26 7 26H41Q45 26 45 30V44H3ZM7 29h34v2h-34ZM10 37a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM28 37a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM13 37a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM31 37a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM22 33h4v1h-4ZM22 35h4v1h-4ZM22 37h4v1h-4ZM22 39h4v1h-4Z'/><path fill-rule='evenodd' d='M6 44h6v3h-6ZM36 44h6v3h-6Z'/></svg>"
+    },
+    {
+      "id": "bass",
+      "small": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M10 10C17 -2 37 5 29 17Q24 24 11 24Q24 19 24 12C24 6 15 6 14 11A4 4 0 1 1 10 10Z'/><path fill-rule='evenodd' d='M33.5 9a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0ZM33.5 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z'/><path fill-rule='evenodd' d='M3 33V31Q3 26 10 26H38Q45 26 45 31V33ZM7 29h11v2h-11Z'/><path fill-rule='evenodd' d='M2 35h44v11h-44ZM9.8 35h2v9h-2ZM8.8 35h1v6h-1ZM11.8 35h1v6h-1ZM18.6 35h2v9h-2ZM17.6 35h1v6h-1ZM20.6 35h1v6h-1ZM27.4 35h2v9h-2ZM36.2 35h2v9h-2ZM35.2 35h1v6h-1ZM38.2 35h1v6h-1Z'/></svg>",
+      "medium": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M10 10C17 -2 37 5 29 17Q24 24 11 24Q24 19 24 12C24 6 15 6 14 11A4 4 0 1 1 10 10Z'/><path fill-rule='evenodd' d='M33.5 9a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0ZM33.5 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z'/><path fill-rule='evenodd' d='M3 33V31Q3 26 10 26H38Q45 26 45 31V33ZM7 29h11v2h-11ZM31.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM37.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z'/><path fill-rule='evenodd' d='M2 35h44v11h-44ZM7.3 35h2v9h-2ZM6.3 35h1v6h-1ZM9.3 35h1v6h-1ZM13.6 35h2v9h-2ZM12.6 35h1v6h-1ZM15.6 35h1v6h-1ZM19.9 35h2v9h-2ZM26.1 35h2v9h-2ZM25.1 35h1v6h-1ZM28.1 35h1v6h-1ZM32.4 35h2v9h-2ZM31.4 35h1v6h-1ZM34.4 35h1v6h-1ZM38.7 35h2v9h-2ZM37.7 35h1v6h-1ZM40.7 35h1v6h-1Z'/></svg>",
+      "large": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M10 10C17 -2 37 5 29 17Q24 24 11 24Q24 19 24 12C24 6 15 6 14 11A4 4 0 1 1 10 10Z'/><path fill-rule='evenodd' d='M33.5 9a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0ZM33.5 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z'/><path fill-rule='evenodd' d='M3 33V31Q3 26 10 26H38Q45 26 45 31V33ZM7 29h11v2h-11ZM31.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM37.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z'/><path fill-rule='evenodd' d='M2 35h44v11h-44ZM6.4 35h1v9h-1ZM5.4 35h1v6h-1ZM7.4 35h1v6h-1ZM11.3 35h1v9h-1ZM10.3 35h1v6h-1ZM12.3 35h1v6h-1ZM16.2 35h1v9h-1ZM21.1 35h1v9h-1ZM20.1 35h1v6h-1ZM22.1 35h1v6h-1ZM25.9 35h1v9h-1ZM24.9 35h1v6h-1ZM26.9 35h1v6h-1ZM30.8 35h1v9h-1ZM29.8 35h1v6h-1ZM31.8 35h1v6h-1ZM35.7 35h1v9h-1ZM40.6 35h1v9h-1ZM39.6 35h1v6h-1ZM41.6 35h1v6h-1Z'/></svg>"
+    },
+    {
+      "id": "felt",
+      "small": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M5 21L21 11L24 15L8 25ZM17 6L30 1Q35 0 37 5L41 14L23 21Z'/><path fill-rule='evenodd' d='M24 23L42 16L44 20L26 26Z'/><path fill-rule='evenodd' d='M3 33V31Q3 26 10 26H38Q45 26 45 31V33ZM7 29h11v2h-11Z'/><path fill-rule='evenodd' d='M2 35h44v11h-44ZM9.8 35h2v9h-2ZM8.8 35h1v6h-1ZM11.8 35h1v6h-1ZM18.6 35h2v9h-2ZM17.6 35h1v6h-1ZM20.6 35h1v6h-1ZM27.4 35h2v9h-2ZM36.2 35h2v9h-2ZM35.2 35h1v6h-1ZM38.2 35h1v6h-1Z'/></svg>",
+      "medium": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M5 21L21 11L24 15L8 25ZM17 6L30 1Q35 0 37 5L41 14L23 21ZM24 7h5v2h-5ZM30 5h4v2h-4Z'/><path fill-rule='evenodd' d='M24 23L42 16L44 20L26 26Z'/><path fill-rule='evenodd' d='M3 33V31Q3 26 10 26H38Q45 26 45 31V33ZM7 29h11v2h-11ZM31.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM37.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z'/><path fill-rule='evenodd' d='M2 35h44v11h-44ZM7.3 35h2v9h-2ZM6.3 35h1v6h-1ZM9.3 35h1v6h-1ZM13.6 35h2v9h-2ZM12.6 35h1v6h-1ZM15.6 35h1v6h-1ZM19.9 35h2v9h-2ZM26.1 35h2v9h-2ZM25.1 35h1v6h-1ZM28.1 35h1v6h-1ZM32.4 35h2v9h-2ZM31.4 35h1v6h-1ZM34.4 35h1v6h-1ZM38.7 35h2v9h-2ZM37.7 35h1v6h-1ZM40.7 35h1v6h-1Z'/></svg>",
+      "large": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M5 21L21 11L24 15L8 25ZM17 6L30 1Q35 0 37 5L41 14L23 21ZM24 7h5v2h-5ZM30 5h4v2h-4Z'/><path fill-rule='evenodd' d='M24 23L42 16L44 20L26 26Z'/><path fill-rule='evenodd' d='M3 33V31Q3 26 10 26H38Q45 26 45 31V33ZM7 29h11v2h-11ZM31.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM37.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z'/><path fill-rule='evenodd' d='M2 35h44v11h-44ZM6.4 35h1v9h-1ZM5.4 35h1v6h-1ZM7.4 35h1v6h-1ZM11.3 35h1v9h-1ZM10.3 35h1v6h-1ZM12.3 35h1v6h-1ZM16.2 35h1v9h-1ZM21.1 35h1v9h-1ZM20.1 35h1v6h-1ZM22.1 35h1v6h-1ZM25.9 35h1v9h-1ZM24.9 35h1v6h-1ZM26.9 35h1v6h-1ZM30.8 35h1v9h-1ZM29.8 35h1v6h-1ZM31.8 35h1v6h-1ZM35.7 35h1v9h-1ZM40.6 35h1v9h-1ZM39.6 35h1v6h-1ZM41.6 35h1v6h-1Z'/></svg>"
+    },
+    {
+      "id": "chime",
+      "small": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M8 2h32v3h-32Z'/><path fill-rule='evenodd' d='M10 7h4v16h-4ZM16 7h4v14h-4ZM22 7h4v12h-4ZM28 7h4v10h-4ZM34 7h4v8h-4Z'/><path fill-rule='evenodd' d='M3 33V31Q3 26 10 26H38Q45 26 45 31V33ZM7 29h11v2h-11Z'/><path fill-rule='evenodd' d='M2 35h44v11h-44ZM9.8 35h2v9h-2ZM8.8 35h1v6h-1ZM11.8 35h1v6h-1ZM18.6 35h2v9h-2ZM17.6 35h1v6h-1ZM20.6 35h1v6h-1ZM27.4 35h2v9h-2ZM36.2 35h2v9h-2ZM35.2 35h1v6h-1ZM38.2 35h1v6h-1Z'/></svg>",
+      "medium": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M8 2h32v3h-32Z'/><path fill-rule='evenodd' d='M10 7h3v16h-3ZM16 7h3v14h-3ZM22 7h3v12h-3ZM28 7h3v10h-3ZM34 7h3v8h-3Z'/><path fill-rule='evenodd' d='M3 33V31Q3 26 10 26H38Q45 26 45 31V33ZM7 29h11v2h-11ZM31.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM37.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z'/><path fill-rule='evenodd' d='M2 35h44v11h-44ZM7.3 35h2v9h-2ZM6.3 35h1v6h-1ZM9.3 35h1v6h-1ZM13.6 35h2v9h-2ZM12.6 35h1v6h-1ZM15.6 35h1v6h-1ZM19.9 35h2v9h-2ZM26.1 35h2v9h-2ZM25.1 35h1v6h-1ZM28.1 35h1v6h-1ZM32.4 35h2v9h-2ZM31.4 35h1v6h-1ZM34.4 35h1v6h-1ZM38.7 35h2v9h-2ZM37.7 35h1v6h-1ZM40.7 35h1v6h-1Z'/></svg>",
+      "large": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M8 2h32v3h-32Z'/><path fill-rule='evenodd' d='M10 7h3v16h-3ZM16 7h3v14h-3ZM22 7h3v12h-3ZM28 7h3v10h-3ZM34 7h3v8h-3Z'/><path fill-rule='evenodd' d='M38 15L40 19L44 20L40 21L38 25L36 21L32 20L36 19Z'/><path fill-rule='evenodd' d='M3 33V31Q3 26 10 26H38Q45 26 45 31V33ZM7 29h11v2h-11ZM31.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM37.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z'/><path fill-rule='evenodd' d='M2 35h44v11h-44ZM6.4 35h1v9h-1ZM5.4 35h1v6h-1ZM7.4 35h1v6h-1ZM11.3 35h1v9h-1ZM10.3 35h1v6h-1ZM12.3 35h1v6h-1ZM16.2 35h1v9h-1ZM21.1 35h1v9h-1ZM20.1 35h1v6h-1ZM22.1 35h1v6h-1ZM25.9 35h1v9h-1ZM24.9 35h1v6h-1ZM26.9 35h1v6h-1ZM30.8 35h1v9h-1ZM29.8 35h1v6h-1ZM31.8 35h1v6h-1ZM35.7 35h1v9h-1ZM40.6 35h1v9h-1ZM39.6 35h1v6h-1ZM41.6 35h1v6h-1Z'/></svg>"
+    },
+    {
+      "id": "wide",
+      "small": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M5 12L14 3V9H21V15H14V21ZM43 12L34 3V9H27V15H34V21Z'/><path fill-rule='evenodd' d='M3 33V31Q3 26 10 26H38Q45 26 45 31V33ZM7 29h11v2h-11Z'/><path fill-rule='evenodd' d='M2 35h44v11h-44ZM9.8 35h2v9h-2ZM8.8 35h1v6h-1ZM11.8 35h1v6h-1ZM18.6 35h2v9h-2ZM17.6 35h1v6h-1ZM20.6 35h1v6h-1ZM27.4 35h2v9h-2ZM36.2 35h2v9h-2ZM35.2 35h1v6h-1ZM38.2 35h1v6h-1Z'/></svg>",
+      "medium": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M5 12L14 3V9H21V15H14V21ZM43 12L34 3V9H27V15H34V21Z'/><path fill-rule='evenodd' d='M23 2h2v20h-2Z'/><path fill-rule='evenodd' d='M3 33V31Q3 26 10 26H38Q45 26 45 31V33ZM7 29h11v2h-11ZM31.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM37.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z'/><path fill-rule='evenodd' d='M2 35h44v11h-44ZM7.3 35h2v9h-2ZM6.3 35h1v6h-1ZM9.3 35h1v6h-1ZM13.6 35h2v9h-2ZM12.6 35h1v6h-1ZM15.6 35h1v6h-1ZM19.9 35h2v9h-2ZM26.1 35h2v9h-2ZM25.1 35h1v6h-1ZM28.1 35h1v6h-1ZM32.4 35h2v9h-2ZM31.4 35h1v6h-1ZM34.4 35h1v6h-1ZM38.7 35h2v9h-2ZM37.7 35h1v6h-1ZM40.7 35h1v6h-1Z'/></svg>",
+      "large": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M5 12L14 3V9H21V15H14V21ZM43 12L34 3V9H27V15H34V21Z'/><path fill-rule='evenodd' d='M23 2h2v20h-2Z'/><path fill-rule='evenodd' d='M3 33V31Q3 26 10 26H38Q45 26 45 31V33ZM7 29h11v2h-11ZM31.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM37.5 30a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z'/><path fill-rule='evenodd' d='M2 35h44v11h-44ZM6.4 35h1v9h-1ZM5.4 35h1v6h-1ZM7.4 35h1v6h-1ZM11.3 35h1v9h-1ZM10.3 35h1v6h-1ZM12.3 35h1v6h-1ZM16.2 35h1v9h-1ZM21.1 35h1v9h-1ZM20.1 35h1v6h-1ZM22.1 35h1v6h-1ZM25.9 35h1v9h-1ZM24.9 35h1v6h-1ZM26.9 35h1v6h-1ZM30.8 35h1v9h-1ZM29.8 35h1v6h-1ZM31.8 35h1v6h-1ZM35.7 35h1v9h-1ZM40.6 35h1v9h-1ZM39.6 35h1v6h-1ZM41.6 35h1v6h-1Z'/></svg>"
+    },
+    {
+      "id": "stage",
+      "small": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M3 18V12Q3 6 10 6H38Q45 6 45 12V18ZM7 12h9v3h-9ZM37.35 13a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0ZM32.35 13a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0Z'/><path fill-rule='evenodd' d='M2 20h44v11h-44ZM9.8 20h2v9h-2ZM8.8 20h1v6h-1ZM11.8 20h1v6h-1ZM18.6 20h2v9h-2ZM17.6 20h1v6h-1ZM20.6 20h1v6h-1ZM27.4 20h2v9h-2ZM36.2 20h2v9h-2ZM35.2 20h1v6h-1ZM38.2 20h1v6h-1Z'/><path fill-rule='evenodd' d='M6 31H10L8 46H4ZM38 31H42L44 46H40ZM12 31H17L24 37L31 31H36L24 42Z'/></svg>",
+      "medium": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M3 18V12Q3 6 10 6H38Q45 6 45 12V18ZM7 12h9v3h-9ZM37.35 13a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0ZM32.35 13a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0Z'/><path fill-rule='evenodd' d='M2 20h44v11h-44ZM7.3 20h2v9h-2ZM6.3 20h1v6h-1ZM9.3 20h1v6h-1ZM13.6 20h2v9h-2ZM12.6 20h1v6h-1ZM15.6 20h1v6h-1ZM19.9 20h2v9h-2ZM26.1 20h2v9h-2ZM25.1 20h1v6h-1ZM28.1 20h1v6h-1ZM32.4 20h2v9h-2ZM31.4 20h1v6h-1ZM34.4 20h1v6h-1ZM38.7 20h2v9h-2ZM37.7 20h1v6h-1ZM40.7 20h1v6h-1Z'/><path fill-rule='evenodd' d='M6 31H10L8 46H4ZM38 31H42L44 46H40ZM12 31H17L24 37L31 31H36L24 42Z'/><path fill-rule='evenodd' d='M23 39h2v7h-2Z'/></svg>",
+      "large": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M3 18V12Q3 6 10 6H38Q45 6 45 12V18ZM7 12h9v3h-9ZM37.35 13a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0ZM32.35 13a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0Z'/><path fill-rule='evenodd' d='M2 20h44v11h-44ZM6.4 20h1v9h-1ZM5.4 20h1v6h-1ZM7.4 20h1v6h-1ZM11.3 20h1v9h-1ZM10.3 20h1v6h-1ZM12.3 20h1v6h-1ZM16.2 20h1v9h-1ZM21.1 20h1v9h-1ZM20.1 20h1v6h-1ZM22.1 20h1v6h-1ZM25.9 20h1v9h-1ZM24.9 20h1v6h-1ZM26.9 20h1v6h-1ZM30.8 20h1v9h-1ZM29.8 20h1v6h-1ZM31.8 20h1v6h-1ZM35.7 20h1v9h-1ZM40.6 20h1v9h-1ZM39.6 20h1v6h-1ZM41.6 20h1v6h-1Z'/><path fill-rule='evenodd' d='M6 31H10L8 46H4ZM38 31H42L44 46H40ZM12 31H17L24 37L31 31H36L24 42Z'/><path fill-rule='evenodd' d='M23 39h2v7h-2Z'/></svg>"
+    },
+    {
+      "id": "console",
+      "small": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M3 18V12Q3 6 10 6H38Q45 6 45 12V18ZM7 12h9v3h-9ZM37.35 13a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0ZM32.35 13a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0ZM27.35 13a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0ZM22.35 13a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0Z'/><path fill-rule='evenodd' d='M2 20h44v11h-44ZM9.8 20h2v9h-2ZM8.8 20h1v6h-1ZM11.8 20h1v6h-1ZM18.6 20h2v9h-2ZM17.6 20h1v6h-1ZM20.6 20h1v6h-1ZM27.4 20h2v9h-2ZM36.2 20h2v9h-2ZM35.2 20h1v6h-1ZM38.2 20h1v6h-1Z'/><path fill-rule='evenodd' d='M4 32h40v14h-40ZM10 39a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM28 39a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM13 39a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM31 39a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z'/></svg>",
+      "medium": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M3 18V12Q3 6 10 6H38Q45 6 45 12V18ZM7 12h9v3h-9ZM37.35 13a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0ZM32.35 13a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0ZM27.35 13a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0ZM22.35 13a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0Z'/><path fill-rule='evenodd' d='M2 20h44v11h-44ZM7.3 20h2v9h-2ZM6.3 20h1v6h-1ZM9.3 20h1v6h-1ZM13.6 20h2v9h-2ZM12.6 20h1v6h-1ZM15.6 20h1v6h-1ZM19.9 20h2v9h-2ZM26.1 20h2v9h-2ZM25.1 20h1v6h-1ZM28.1 20h1v6h-1ZM32.4 20h2v9h-2ZM31.4 20h1v6h-1ZM34.4 20h1v6h-1ZM38.7 20h2v9h-2ZM37.7 20h1v6h-1ZM40.7 20h1v6h-1Z'/><path fill-rule='evenodd' d='M4 32h40v14h-40ZM10 39a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM28 39a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM13 39a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM31 39a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z'/></svg>",
+      "large": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M3 18V12Q3 6 10 6H38Q45 6 45 12V18ZM7 12h9v3h-9ZM37.35 13a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0ZM32.35 13a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0ZM27.35 13a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0ZM22.35 13a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0Z'/><path fill-rule='evenodd' d='M2 20h44v11h-44ZM6.4 20h1v9h-1ZM5.4 20h1v6h-1ZM7.4 20h1v6h-1ZM11.3 20h1v9h-1ZM10.3 20h1v6h-1ZM12.3 20h1v6h-1ZM16.2 20h1v9h-1ZM21.1 20h1v9h-1ZM20.1 20h1v6h-1ZM22.1 20h1v6h-1ZM25.9 20h1v9h-1ZM24.9 20h1v6h-1ZM26.9 20h1v6h-1ZM30.8 20h1v9h-1ZM29.8 20h1v6h-1ZM31.8 20h1v6h-1ZM35.7 20h1v9h-1ZM40.6 20h1v9h-1ZM39.6 20h1v6h-1ZM41.6 20h1v6h-1Z'/><path fill-rule='evenodd' d='M4 32h40v14h-40ZM10 39a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM28 39a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM13 39a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM31 39a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z'/></svg>"
+    },
+    {
+      "id": "hammer",
+      "small": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M3 36L21 19L27 26L9 43Z'/><path fill-rule='evenodd' d='M14 12L27 2Q30 0 33 4L43 17L25 30Z'/><path fill-rule='evenodd' d='M27 32L45 19L47 23L30 36Z'/><path fill-rule='evenodd' d='M18 40h27v4h-27Z'/></svg>",
+      "medium": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M3 36L21 19L27 26L9 43Z'/><path fill-rule='evenodd' d='M14 12L27 2Q30 0 33 4L43 17L25 30ZM21 13L27 8L29 11L23 16Z'/><path fill-rule='evenodd' d='M27 32L45 19L47 23L30 36Z'/><path fill-rule='evenodd' d='M18 40h27v4h-27Z'/></svg>",
+      "large": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M3 36L21 19L27 26L9 43ZM8 35L18 25L20 27L10 37Z'/><path fill-rule='evenodd' d='M14 12L27 2Q30 0 33 4L43 17L25 30ZM21 13L27 8L29 11L23 16Z'/><path fill-rule='evenodd' d='M27 32L45 19L47 23L30 36Z'/><path fill-rule='evenodd' d='M18 40h27v4h-27Z'/></svg>"
+    },
+    {
+      "id": "fork",
+      "small": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M10 3H16V23A8 8 0 0 0 32 23V3H38V23Q38 34 27 37V46H21V37Q10 34 10 23Z'/></svg>",
+      "medium": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M10 3H16V23A8 8 0 0 0 32 23V3H38V23Q38 34 27 37V46H21V37Q10 34 10 23Z'/><path fill-rule='evenodd' d='M4 8h3v14h-3ZM41 8h3v14h-3Z'/></svg>",
+      "large": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M10 3H16V23A8 8 0 0 0 32 23V3H38V23Q38 34 27 37V46H21V37Q10 34 10 23Z'/><path fill-rule='evenodd' d='M4 8h3v14h-3ZM41 8h3v14h-3Z'/><path fill-rule='evenodd' d='M0 12h2v7h-2ZM46 12h2v7h-2Z'/></svg>"
+    },
+    {
+      "id": "pickup",
+      "small": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M3 6h42v4h-42Z'/><path fill-rule='evenodd' d='M5 14h11v6h-11ZM32 14h11v6h-11Z'/><path fill-rule='evenodd' d='M5 23H16V26A8 8 0 0 0 32 26V23H43V27A19 19 0 0 1 5 27Z'/></svg>",
+      "large": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M3 6h42v4h-42Z'/><path fill-rule='evenodd' d='M5 14h11v6h-11ZM32 14h11v6h-11Z'/><path fill-rule='evenodd' d='M5 23H16V26A8 8 0 0 0 32 26V23H43V27A19 19 0 0 1 5 27Z'/><path fill-rule='evenodd' d='M21 14H29L24 20H29L19 29L22 22H18Z'/><path fill-rule='evenodd' d='M9 29Q11 39 21 41L21 39Q12 37 11 29Z'/></svg>"
+    },
+    {
+      "id": "touch",
+      "small": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M3 37h8v7h-8ZM14 28h8v16h-8ZM25 19h8v25h-8ZM36 10h8v34h-8Z'/><path fill-rule='evenodd' d='M3 24L33 3L29 2H44L39 14L36 8L3 29Z'/></svg>",
+      "large": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M3 37h5v7h-5ZM10 32h5v12h-5ZM17 27h5v17h-5ZM24 22h5v22h-5ZM31 17h5v27h-5ZM38 12h5v32h-5Z'/><path fill-rule='evenodd' d='M3 24L33 3L29 2H44L39 14L36 8L3 29Z'/></svg>"
+    },
+    {
+      "id": "vibrato",
+      "small": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M2 21C10 21 9 6 16 6S25 36 32 36S39 21 46 21V27C41 27 42 42 32 42S20 12 16 12S13 27 2 27Z'/></svg>",
+      "large": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M2 21C10 21 9 6 16 6S25 36 32 36S39 21 46 21V27C41 27 42 42 32 42S20 12 16 12S13 27 2 27Z'/><path fill-rule='evenodd' d='M22 3h4v8h-4ZM22 37h4v8h-4Z'/></svg>"
+    },
+    {
+      "id": "volume",
+      "small": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M3 18H12L25 6V42L12 30H3Z'/><path fill-rule='evenodd' d='M28 18L32 14Q41 24 32 34L28 30Q34 24 28 18Z'/></svg>",
+      "large": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M3 18H12L25 6V42L12 30H3ZM7 21h3v6h-3Z'/><path fill-rule='evenodd' d='M28 18L32 14Q41 24 32 34L28 30Q34 24 28 18Z'/><path fill-rule='evenodd' d='M35 10L39 6Q55 24 39 42L35 38Q48 24 35 10Z'/></svg>"
+    },
+    {
+      "id": "speed",
+      "small": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M6 43L18 4H28L31 13L26 18L24 10H22L14 37H33L30 27L35 22L41 43Z'/><path fill-rule='evenodd' d='M19 31L39 6L44 10L23 35Z'/></svg>",
+      "large": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M6 43L18 4H28L31 13L26 18L24 10H22L14 37H33L30 27L35 22L41 43Z'/><path fill-rule='evenodd' d='M19 31L39 6L44 10L23 35Z'/><path fill-rule='evenodd' d='M11 45h25v2h-25Z'/></svg>"
+    },
+    {
+      "id": "depth",
+      "small": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M3 12L12 3L21 12H15V36H21L12 45L3 36H9V12Z'/><path fill-rule='evenodd' d='M26 4h18v5h-18ZM26 39h18v5h-18Z'/><path fill-rule='evenodd' d='M26 21h18v6h-18Z'/></svg>",
+      "large": "<svg viewBox='0 0 48 48'><path fill-rule='evenodd' d='M3 12L12 3L21 12H15V36H21L12 45L3 36H9V12Z'/><path fill-rule='evenodd' d='M26 4h18v5h-18ZM26 39h18v5h-18Z'/><path fill-rule='evenodd' d='M26 13h11v2h-11ZM26 18h11v2h-11ZM26 23h18v2h-18ZM26 28h11v2h-11ZM26 33h11v2h-11Z'/></svg>"
+    }
+  ]
+}

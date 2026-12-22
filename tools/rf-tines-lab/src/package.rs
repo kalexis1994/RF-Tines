@@ -1,12 +1,18 @@
 //! Package and smoke-test through RackForge's own Rust tools.
 use std::{error::Error, fs, path::Path, process::Command};
 
+pub(crate) enum PackagePurpose {
+    Distribution,
+    Audition,
+}
+
 pub fn build() -> Result<(), Box<dyn Error>> {
     let root = workspace_root()?;
     build_to(
         &root
             .join("dist")
             .join(format!("RF-Tines-{}.rfplugin", env!("CARGO_PKG_VERSION"))),
+        PackagePurpose::Distribution,
     )
 }
 
@@ -18,7 +24,7 @@ pub(crate) fn workspace_root() -> Result<std::path::PathBuf, Box<dyn Error>> {
         .to_path_buf())
 }
 
-pub(crate) fn build_to(output: &Path) -> Result<(), Box<dyn Error>> {
+pub(crate) fn build_to(output: &Path, purpose: PackagePurpose) -> Result<(), Box<dyn Error>> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
         .and_then(Path::parent)
@@ -74,7 +80,12 @@ pub(crate) fn build_to(output: &Path) -> Result<(), Box<dyn Error>> {
         .arg("portable-bark-1972")
         .arg("--data-root")
         .arg(dist.join("smoke-data")))?;
-    run(Command::new(&store)
+    let mut pack = Command::new(&store);
+    if matches!(purpose, PackagePurpose::Audition) {
+        // The isolated audition compares the installed WASM byte-for-byte with this build.
+        pack.env("RACKFORGE_OPTIMIZE_PLUGINS", "0");
+    }
+    run(pack
         .arg("pack-wasm")
         .arg(&package)
         .arg(&component)

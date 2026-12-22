@@ -6,6 +6,7 @@ pub fn verify_install(
     source: &std::path::Path,
 ) -> Result<(), Box<dyn Error>> {
     for asset in [
+        "metadata/small.json",
         "web/play.html",
         "web/config.html",
         "web/style.css",
@@ -79,6 +80,10 @@ mod tests {
         let installed = root.join("installed");
         std::fs::create_dir_all(source.join("web")).unwrap();
         std::fs::create_dir_all(installed.join("web")).unwrap();
+        for root in [&source, &installed] {
+            std::fs::create_dir_all(root.join("metadata")).unwrap();
+            std::fs::write(root.join("metadata/small.json"), b"{}").unwrap();
+        }
         for asset in [
             "play.html",
             "config.html",
@@ -94,6 +99,9 @@ mod tests {
             std::fs::write(installed.join("web").join(asset), asset).unwrap();
         }
         verify_install(&installed, &source).unwrap();
+        std::fs::write(installed.join("metadata/small.json"), b"stale").unwrap();
+        assert!(verify_install(&installed, &source).is_err());
+        std::fs::write(installed.join("metadata/small.json"), b"{}").unwrap();
         std::fs::write(installed.join("web/app_bg.wasm"), b"stale").unwrap();
         assert!(verify_install(&installed, &source).is_err());
         std::fs::remove_dir_all(root).unwrap();
