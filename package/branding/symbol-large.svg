@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path fill-rule="evenodd" d="M2 14V11Q2 4 10 4H54Q62 4 62 11V14Z"/>
+  <path fill-rule="evenodd" d="M2 16H62Q63 16 63 17V21Q63 22 62 22H2Q1 22 1 21V17Q1 16 2 16ZM5 18H19V20H5ZM47 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM54 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z"/>
+  <path fill-rule="evenodd" d="M3 24H61V34H3ZM8 24h3.4v7h-1V34h-1.4V31h-1ZM15 24h3.4v7h-1V34h-1.4V31h-1ZM22 24h1.4v7h-0V34h-1.4V31h-0ZM28 24h3.4v7h-1V34h-1.4V31h-1ZM34 24h3.4v7h-1V34h-1.4V31h-1ZM41 24h3.4v7h-1V34h-1.4V31h-1ZM48 24h1.4v7h-0V34h-1.4V31h-0ZM54 24h3.4v7h-1V34h-1.4V31h-1Z"/>
+  <path fill-rule="evenodd" d="M0 24H3V35H0Z"/>
+  <path fill-rule="evenodd" d="M61 24H64V35H61Z"/>
+  <path fill-rule="evenodd" d="M1 34H63Q64 34 64 35V37Q64 38 63 38H1Q0 38 0 37V35Q0 34 1 34Z"/>
+  <path fill-rule="evenodd" d="M5 38H10L6 61H2Z M54 38H59L62 61H58Z M11 38H16L32 50L48 38H53L32 54Z"/>
+  <path fill-rule="evenodd" d="M30.5 38H33.5V59H30.5Z"/>
+  <path fill-rule="evenodd" d="M30 57H37Q38 57 38 58V60Q38 61 37 61H30Q29 61 29 60V58Q29 57 30 57Z"/>
+</svg>
