@@ -1,6 +1,45 @@
 {
   "schema_version": 2,
   "plugin_id": "org.rackforge.rftines",
+  "actions": [
+    { "id": "bell-felt", "label": "Felt Bell", "parameter": "bell", "value": 0.18, "color": "cyan" },
+    { "id": "bell-bark", "label": "Bark Bell", "parameter": "bell", "value": 0.26, "color": "cyan" },
+    { "id": "bell-bright", "label": "Bright Bell", "parameter": "bell", "value": 0.4, "color": "cyan" },
+    { "id": "bell-glass", "label": "Glass Bell", "parameter": "bell", "value": 0.6, "color": "cyan" },
+    { "id": "panel-low", "selector": "preamp", "cases": [
+      { "choice": 0, "target": { "label": "Bass Boost", "parameter": "bass-boost", "value": 0, "color": "amber" } },
+      { "choice": 1, "target": { "label": "Vib Depth", "parameter": "intensity", "value": 0.2, "color": "violet" } }
+    ] },
+    { "id": "panel-medium", "selector": "preamp", "cases": [
+      { "choice": 0, "target": { "label": "Bass Boost", "parameter": "bass-boost", "value": 0.5, "color": "amber" } },
+      { "choice": 1, "target": { "label": "Vib Depth", "parameter": "intensity", "value": 0.5, "color": "violet" } }
+    ] },
+    { "id": "panel-high", "selector": "preamp", "cases": [
+      { "choice": 0, "target": { "label": "Bass Boost", "parameter": "bass-boost", "value": 0.85, "color": "amber" } },
+      { "choice": 1, "target": { "label": "Vib Depth", "parameter": "intensity", "value": 0.75, "color": "violet" } }
+    ] },
+    { "id": "panel-full", "selector": "preamp", "cases": [
+      { "choice": 0, "target": { "label": "Bass Boost", "parameter": "bass-boost", "value": 1, "color": "amber" } },
+      { "choice": 1, "target": { "label": "Vib Depth", "parameter": "intensity", "value": 1, "color": "violet" } }
+    ] },
+    { "id": "panel", "label": "Panel", "parameter": "preamp",
+      "cycle": [{ "choice": 0, "color": "amber" }, { "choice": 1, "color": "violet" }] },
+    { "id": "panel-switch", "selector": "preamp", "cases": [
+      { "choice": 0, "target": { "label": "Pickup", "parameter": "law",
+        "cycle": [{ "choice": 0, "color": "blue" }, { "choice": 1, "color": "cyan" }, { "choice": 2, "color": "green" }] } },
+      { "choice": 1, "target": { "label": "Vibrato", "parameter": "vibrato", "choice": 1, "alternate": 0, "color": "violet" } }
+    ] },
+    { "id": "hammer-felt", "label": "Felt", "parameter": "hardness", "value": 0.22, "color": "amber" },
+    { "id": "hammer-bark", "label": "Bark", "parameter": "hardness", "value": 0.45, "color": "amber" },
+    { "id": "hammer-firm", "label": "Firm", "parameter": "hardness", "value": 0.6, "color": "amber" },
+    { "id": "hammer-hard", "label": "Hard", "parameter": "hardness", "value": 0.8, "color": "amber" },
+    { "id": "sustain-short", "label": "Short", "parameter": "sustain", "value": 0.3, "color": "green" },
+    { "id": "sustain-natural", "label": "Natural", "parameter": "sustain", "value": 0.5, "color": "green" },
+    { "id": "sustain-long", "label": "Long", "parameter": "sustain", "value": 0.65, "color": "green" },
+    { "id": "sustain-ring", "label": "Ring", "parameter": "sustain", "value": 0.8, "color": "green" },
+    { "id": "pickup", "label": "Pickup", "parameter": "law",
+      "cycle": [{ "choice": 0, "color": "blue" }, { "choice": 1, "color": "cyan" }, { "choice": 2, "color": "green" }] }
+  ],
   "home": {
     "layout": "dashboard",
     "components": [

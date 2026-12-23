@@ -32,6 +32,13 @@ Press the encoder on the program name to browse the eight illustrated
 voices. Confirm to load a voice. The status strip shows what you can play
 while you browse.
 
+The SMALL action guide offers Bell and a second row that follows the
+preamp. Passive gives you amber Bass Boost stops and a pickup selector.
+Console gives you violet depth stops and a Vibrato switch. Set a depth
+and turn Vibrato on to hear the movement. Switching panels keeps both
+sets of values. The second bank offers Hammer Hardness and Sustain.
+Each action edits one parameter and leaves the current program loaded.
+
 ## Shape and save a voice
 
 Use the panel's tone controls to fit the piano around other instruments. On programs with stereo tremolo, **Speed** sets how quickly it moves and **Intensity** sets how pronounced the movement is. **Volume** sets the output from the instrument.

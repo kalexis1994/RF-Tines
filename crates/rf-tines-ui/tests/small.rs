@@ -7,6 +7,42 @@ fn interface() -> Value {
 }
 
 #[test]
+fn action_rows_follow_the_preamp_and_cover_both_electronics_paths() {
+    let ui = interface();
+    let actions = ui["actions"].as_array().unwrap();
+    let find = |id: &str| actions.iter().find(|action| action["id"] == id).unwrap();
+    let target = |id: &str, panel: u32| {
+        let action = find(id);
+        assert_eq!(action["selector"], "preamp");
+        let cases = action["cases"].as_array().unwrap();
+        assert_eq!(cases.len(), 2);
+        &cases.iter().find(|case| case["choice"] == panel).unwrap()["target"]
+    };
+    assert_eq!(find("panel")["parameter"], "preamp");
+    for (panel, parameter, color, stops) in [
+        (0, "bass-boost", "amber", [0., 0.5, 0.85, 1.]),
+        (1, "intensity", "violet", [0.2, 0.5, 0.75, 1.]),
+    ] {
+        for (id, value) in ["panel-low", "panel-medium", "panel-high", "panel-full"]
+            .into_iter()
+            .zip(stops)
+        {
+            let edit = target(id, panel);
+            assert_eq!(edit["parameter"], parameter);
+            assert_eq!(edit["color"], color);
+            assert_eq!(edit["value"].as_f64(), Some(value));
+        }
+    }
+    let pickup = target("panel-switch", 0);
+    assert_eq!(pickup["parameter"], "law");
+    assert_eq!(pickup["cycle"], find("pickup")["cycle"]);
+    let vibrato = target("panel-switch", 1);
+    assert_eq!(vibrato["parameter"], "vibrato");
+    assert_eq!(vibrato["choice"], 1);
+    assert_eq!(vibrato["alternate"], 0);
+}
+
+#[test]
 fn the_home_and_vibrato_shortcuts_follow_the_preamp() {
     let ui = interface();
     for (preamp, expected) in [
