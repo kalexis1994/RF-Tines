@@ -22,15 +22,15 @@ Open **RF-Tines** in PLAY and use the program selector to move between the eight
 
 ## Play from a SMALL controller
 
-Turn the encoder on the Home screen to focus a control, then press it to
-open the editor. Passive shows Volume and Bass Boost. Console shows Volume,
-Bass and Treble, with extra shortcuts for Vibrato, Speed and Intensity.
-Use MENU → Panel to change the preamp. The Controls entry keeps all five
-parameter pages available.
+The first page shows the piano and its active preamp. Turn the encoder to
+select a dial and press it to edit. Panel switches between Passive (Volume,
+Bass Boost) and Console (Volume, Bass, Treble). Next moves through Hammer,
+Tonebar and Pickup. Console adds a stereo Vibrato page. The illustrations
+show the settings rather than measured tine motion or audio levels.
 
-Press the encoder on the program name to browse the eight illustrated
-voices. Confirm to load a voice. The status strip shows what you can play
-while you browse.
+Use Prog or Menu → Programs to browse the eight illustrated voices.
+Confirm to load a voice. The status strip shows what you can play while
+you browse.
 
 The SMALL action guide offers Bell and a second row that follows the
 preamp. Passive gives you amber Bass Boost stops and a pickup selector.

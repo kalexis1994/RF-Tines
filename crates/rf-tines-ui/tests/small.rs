@@ -46,8 +46,8 @@ fn action_rows_follow_the_preamp_and_cover_both_electronics_paths() {
 fn the_home_and_vibrato_shortcuts_follow_the_preamp() {
     let ui = interface();
     for (preamp, expected) in [
-        (0, vec!["gain", "bass-boost"]),
-        (1, vec!["gain", "bass", "treble"]),
+        (0, vec!["gain", "bass-boost", "preamp"]),
+        (1, vec!["gain", "bass", "treble", "preamp"]),
     ] {
         let visible = |item: &&Value| {
             item.get("when").is_none_or(|condition| {
@@ -55,12 +55,24 @@ fn the_home_and_vibrato_shortcuts_follow_the_preamp() {
                 condition["value"] == preamp
             })
         };
-        let panel = ui["home"]["components"].as_array().unwrap();
-        assert_eq!(panel[0]["type"], "program");
-        let knobs: Vec<_> = panel
+        let sections: Vec<_> = ui["home"]["sections"]
+            .as_array()
+            .unwrap()
             .iter()
-            .skip(1)
             .filter(visible)
+            .collect();
+        assert_eq!(sections.len(), 4 + preamp as usize);
+        assert_eq!(sections[0]["diagram"], "tine_piano");
+        assert_eq!(sections[1]["diagram"], "hammer");
+        assert_eq!(sections[2]["diagram"], "tonebar");
+        assert_eq!(sections[3]["diagram"], "pickup");
+        if preamp == 1 {
+            assert_eq!(sections[4]["diagram"], "stereo_pulse");
+        }
+        let knobs: Vec<_> = sections[0]["controls"]
+            .as_array()
+            .unwrap()
+            .iter()
             .map(|entry| entry["parameter"].as_str().unwrap())
             .collect();
         assert_eq!(knobs, expected);
@@ -99,6 +111,20 @@ fn every_parameter_and_program_has_a_matching_presentation() {
         )));
     }
     assert!(controls.is_empty());
+    let bindings: BTreeSet<_> = ui["home"]["sections"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|s| s["controls"].as_array().unwrap())
+        .map(|c| c["parameter"].as_str().unwrap())
+        .collect();
+    let ids = schema["parameters"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|p| p["id"].as_str().unwrap())
+        .collect();
+    assert_eq!(bindings, ids);
     let cards = ui["programs"]["items"].as_array().unwrap();
     let presets = catalog["presets"].as_array().unwrap();
     assert_eq!(cards.len(), presets.len());

@@ -41,42 +41,52 @@
       "cycle": [{ "choice": 0, "color": "blue" }, { "choice": 1, "color": "cyan" }, { "choice": 2, "color": "green" }] }
   ],
   "home": {
-    "layout": "dashboard",
-    "components": [
-      {
-        "type": "program"
+    "layout": "instrument",
+    "sections": [
+      {"title": "Stage 73", "diagram": "tine_piano", "short_title": "Stage", "when": {"parameter": "preamp", "value": 0},
+        "controls": [
+          {"parameter": "gain", "label": "Volume"},
+          {"parameter": "bass-boost", "label": "Boost"},
+          {"parameter": "preamp", "label": "Panel"}
+        ]
       },
-      {
-        "type": "knob",
-        "parameter": "gain",
-        "label": "Volume"
+      {"title": "Console", "diagram": "tine_piano", "short_title": "Console", "when": {"parameter": "preamp", "value": 1},
+        "controls": [
+          {"parameter": "gain", "label": "Volume"},
+          {"parameter": "bass", "label": "Bass"},
+          {"parameter": "treble", "label": "Treble"},
+          {"parameter": "preamp", "label": "Panel"}
+        ]
       },
-      {
-        "type": "knob",
-        "parameter": "bass-boost",
-        "label": "Bass Boost",
-        "when": {
-          "parameter": "preamp",
-          "value": 0
-        }
+      {"title": "Hammer", "diagram": "hammer",
+        "controls": [
+          {"parameter": "hardness", "label": "Tip"},
+          {"parameter": "hammer", "label": "Mass"},
+          {"parameter": "dynamics", "label": "Touch"}
+        ]
       },
-      {
-        "type": "knob",
-        "parameter": "bass",
-        "label": "Bass",
-        "when": {
-          "parameter": "preamp",
-          "value": 1
-        }
+      {"title": "Tonebar", "diagram": "tonebar",
+        "controls": [
+          {"parameter": "tine", "label": "Mass"},
+          {"parameter": "sustain", "label": "Hold"},
+          {"parameter": "bell", "label": "Bell"},
+          {"parameter": "twist", "label": "Twist"}
+        ]
       },
-      {
-        "type": "knob",
-        "parameter": "treble",
-        "label": "Treble",
-        "when": {
-          "parameter": "preamp",
-          "value": 1
-        }
+      {"title": "Pickup", "diagram": "pickup",
+        "controls": [
+          {"parameter": "distance", "label": "Gap"},
+          {"parameter": "alignment", "label": "Align"},
+          {"parameter": "pole", "label": "Pole"},
+          {"parameter": "law", "label": "Model", "choice_labels": ["Prod", "Apert", "Reg"]}
+        ]
+      },
+      {"title": "Vibrato", "diagram": "stereo_pulse", "short_title": "Vib", "when": {"parameter": "preamp", "value": 1},
+        "controls": [
+          {"parameter": "vibrato", "label": "On"},
+          {"parameter": "speed", "label": "Speed"},
+          {"parameter": "intensity", "label": "Depth"}
+        ]
       }
     ]
   },
